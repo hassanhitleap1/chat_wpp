@@ -1,0 +1,26 @@
+Generate the following config and setup files:
+
+common/config/main.php — add:
+- db component: dsn=mysql:host=localhost;dbname=whatsapp_crm, charset=utf8mb4
+- authManager: yii\rbac\DbManager
+- queue: yii\queue\db\Queue with tableName='{{%queue}}'
+
+frontend/config/main.php — add:
+- user component: identityClass=common\models\User, enableAutoLogin=true
+- urlManager: enablePrettyUrl=true, showScriptName=false
+- Rules: 'webhook/whatsapp/' => 'webhook/index'
+
+Generate .env.example with: DB_HOST, DB_NAME, DB_USER, DB_PASS, APP_ENV, APP_DEBUG
+
+Generate composer.json additions: yiisoft/yii2-queue, yiisoft/yii2-bootstrap5
+
+Generate README.md with step-by-step setup:
+1. composer install
+2. Configure common/config/main-local.php with DB credentials
+3. php yii migrate (runs all migrations in order)
+4. php yii rbac/init (seeds roles and permissions)
+5. Configure Meta App webhook URL: https://yourdomain.com/webhook/whatsapp/{account_id}
+6. php yii queue/listen (start queue worker)
+7. Login at /site/login with superadmin / Admin@123
+
+Also generate a Supervisor config file for the queue worker process.
